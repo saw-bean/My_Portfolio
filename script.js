@@ -1,844 +1,191 @@
-// Optimized JavaScript with modern ES6+ features
-class PortfolioApp {
-    constructor() {
-        this.navbar = document.querySelector('.navbar');
-        this.sections = [];
-        this.navLinks = document.querySelectorAll('.nav-menu a');
-        this.commandPalette = document.getElementById('command-palette');
-        this.commandInput = document.getElementById('command-input');
-        this.commandOutput = document.getElementById('command-output');
-        this.paletteOpen = false;
-        this.contentData = {
-            proofMetrics: [],
-            skills: [],
-            caseStudy: null,
-            impactCards: []
-        };
-        this.init();
-    }
-
-    getFallbackContent() {
-        return {
-            proofMetrics: [
-                {
-                    value: '2+',
-                    title: 'Years of Hands-On Support',
-                    text: 'Delivered day-to-day IT and security support across production environments.'
-                },
-                {
-                    value: '2',
-                    title: 'Operational Environments',
-                    text: 'Supported both business operations and a multi-site academic institution.'
-                },
-                {
-                    value: '4',
-                    title: 'Core Focus Areas',
-                    text: 'IT technician support, hardware repair, Red Team mindset, and IT security operations.'
-                }
-            ],
-            skills: [
-                {
-                    icon: '🧰',
-                    title: 'IT Technician and Hardware Repair',
-                    tags: ['Hardware Diagnostics', 'Desktop and Laptop Repair', 'Part Replacement', 'System Upgrades']
-                },
-                {
-                    icon: '🌐',
-                    title: 'Networking',
-                    tags: ['TCP/IP', 'Wireless Networks', 'Active Directory', 'Network Security']
-                },
-                {
-                    icon: '⚙️',
-                    title: 'Cybersecurity and Endpoint Defense',
-                    tags: ['CompTia Security+', 'Endpoint Security', 'Patch Management', 'EDR']
-                },
-                {
-                    icon: '🎯',
-                    title: 'Red Team and IT Security',
-                    tags: ['Red Team Mindset', 'Vulnerability Assessment', 'Threat-Informed Troubleshooting', 'Security Control Validation']
-                },
-                {
-                    icon: '🔧',
-                    title: 'Systems Administration',
-                    tags: ['Microsoft 365', 'Active Directory', 'Windows Server']
-                },
-                {
-                    icon: '🖨️',
-                    title: 'IT Support Operations',
-                    tags: ['Ticket Resolution', 'User Support', 'Peripheral Setup', 'POS and Device Support']
-                }
-            ],
-            caseStudy: {
-                title: 'Mini Case Study: Operational Device Stability',
-                problem: 'Frequent device and software issues interrupted operations and slowed daily workflows.',
-                action: 'Applied structured troubleshooting, proactive checks, and accurate configuration documentation.',
-                result: 'Improved service continuity with faster recovery and fewer repeated support issues.'
-            },
-            impactCards: [
-                {
-                    image: 'images/optimized/project-fraud.jpg',
-                    fallbackImage: 'images/project-fraud.jpg',
-                    alt: 'Hardware repair and diagnostic workflow',
-                    title: 'Hardware Diagnostics and Repair',
-                    description: 'Diagnosed device failures, completed component replacements, and restored stable workstation performance.',
-                    tags: ['Hardware Repair', 'Diagnostics', 'IT Technician']
-                },
-                {
-                    image: 'images/optimized/project-sentiment.jpg',
-                    fallbackImage: 'images/project-sentiment.jpg',
-                    alt: 'Network and incident troubleshooting workflow',
-                    title: 'Network and Incident Troubleshooting',
-                    description: 'Diagnosed and resolved hardware, software, and connectivity issues with clear escalation paths.',
-                    tags: ['Network Troubleshooting', 'Hardware/Software Support', 'Incident Response']
-                },
-                {
-                    image: 'images/optimized/project-maintenance.jpg',
-                    fallbackImage: 'images/project-maintenance.jpg',
-                    alt: 'IT security automation and scripting workflow',
-                    title: 'Security Automation and Scripting',
-                    description: 'Applied Python and PowerShell to automate administrative checks and security-oriented reporting workflows.',
-                    tags: ['Python', 'PowerShell', 'Security Operations']
-                }
-            ]
-        };
-    }
-
-    async init() {
-        await this.loadSectionPartials();
-        this.sections = document.querySelectorAll('.section, .hero');
-        await this.loadContentData();
-        this.renderDynamicSections();
-        this.setupSmoothScroll();
-        this.setupNavbar();
-        this.setupActiveNavigation();
-        this.setupAnimations();
-        this.setupHeadingTypewriter();
-        this.setupParallax();
-        this.setupLazyLoading();
-        this.setupResumeFallback();
-        this.setupCommandPalette();
-        this.setupSecurityStatusTicker();
-    }
-
-    async loadSectionPartials() {
-        const partialTargets = Array.from(document.querySelectorAll('[data-partial]'));
-        if (!partialTargets.length) {
-            return;
-        }
-
-        await Promise.all(
-            partialTargets.map(async (target) => {
-                const partialPath = target.getAttribute('data-partial');
-                if (!partialPath) {
-                    return;
-                }
-
-                try {
-                    const response = await fetch(partialPath, { cache: 'no-store' });
-                    if (!response.ok) {
-                        throw new Error(`Unable to load ${partialPath} (${response.status})`);
-                    }
-                    target.innerHTML = await response.text();
-                } catch (error) {
-                    console.error('Error loading partial:', partialPath, error);
-                    target.innerHTML = '';
-                }
-            })
-        );
-    }
-
-    async loadContentData() {
-        try {
-            const response = await fetch('portfolio-content.json', { cache: 'no-store' });
-            if (!response.ok) {
-                throw new Error(`Unable to load portfolio-content.json (${response.status})`);
-            }
-            const data = await response.json();
-            this.contentData = {
-                proofMetrics: Array.isArray(data.proofMetrics) ? data.proofMetrics : [],
-                skills: Array.isArray(data.skills) ? data.skills : [],
-                caseStudy: data.caseStudy || null,
-                impactCards: Array.isArray(data.impactCards) ? data.impactCards : []
-            };
-
-            // If JSON loads but is empty, still keep the page complete.
-            if (!this.contentData.proofMetrics.length || !this.contentData.skills.length) {
-                this.contentData = this.getFallbackContent();
-            }
-        } catch (error) {
-            console.error('Error loading portfolio content data:', error);
-            this.contentData = this.getFallbackContent();
-        }
-    }
-
-    renderDynamicSections() {
-        this.renderProofGrid();
-        this.renderSkillsGrid();
-        this.renderImpactGrid();
-    }
-
-    createElement(tag, className, textContent) {
-        const element = document.createElement(tag);
-        if (className) {
-            element.className = className;
-        }
-        if (typeof textContent === 'string') {
-            element.textContent = textContent;
-        }
-        return element;
-    }
-
-    renderProofGrid() {
-        const proofGrid = document.getElementById('proof-grid');
-        if (!proofGrid) return;
-
-        proofGrid.innerHTML = '';
-        this.contentData.proofMetrics.forEach((metric) => {
-            const card = this.createElement('article', 'proof-card');
-            const value = this.createElement('span', 'proof-value', metric.value || '');
-            const title = this.createElement('h3', 'proof-title', metric.title || '');
-            const text = this.createElement('p', 'proof-text', metric.text || '');
-
-            card.appendChild(value);
-            card.appendChild(title);
-            card.appendChild(text);
-            proofGrid.appendChild(card);
-        });
-    }
-
-    renderSkillsGrid() {
-        const skillsGrid = document.getElementById('skills-grid');
-        if (!skillsGrid) return;
-
-        skillsGrid.innerHTML = '';
-        this.contentData.skills.forEach((skill) => {
-            const card = this.createElement('article', 'skill-card');
-            const icon = this.createElement('div', 'skill-icon', skill.icon || '');
-            const title = this.createElement('h3', 'skill-title', skill.title || '');
-            const tagsWrap = this.createElement('div', 'skill-tags');
-
-            (skill.tags || []).forEach((tagText) => {
-                const tag = this.createElement('span', 'tag', tagText);
-                tagsWrap.appendChild(tag);
-            });
-
-            card.appendChild(icon);
-            card.appendChild(title);
-            card.appendChild(tagsWrap);
-            skillsGrid.appendChild(card);
-        });
-    }
-
-    renderImpactGrid() {
-        const impactGrid = document.getElementById('impact-grid');
-        if (!impactGrid) return;
-
-        impactGrid.innerHTML = '';
-
-        if (this.contentData.caseStudy) {
-            const caseStudyCard = this.createElement('article', 'project-card case-study-card');
-            const caseStudyInfo = this.createElement('div', 'project-info');
-            const caseTitle = this.createElement('h4', 'project-name', this.contentData.caseStudy.title || '');
-            const caseList = this.createElement('ul', 'case-study-list');
-
-            [
-                ['Problem', this.contentData.caseStudy.problem],
-                ['Action', this.contentData.caseStudy.action],
-                ['Result', this.contentData.caseStudy.result]
-            ].forEach(([label, text]) => {
-                const item = this.createElement('li');
-                const strong = document.createElement('strong');
-                strong.textContent = `${label}: `;
-                item.appendChild(strong);
-                item.appendChild(document.createTextNode(text || ''));
-                caseList.appendChild(item);
-            });
-
-            caseStudyInfo.appendChild(caseTitle);
-            caseStudyInfo.appendChild(caseList);
-            caseStudyCard.appendChild(caseStudyInfo);
-            impactGrid.appendChild(caseStudyCard);
-        }
-
-        this.contentData.impactCards.forEach((cardData) => {
-            const card = this.createElement('article', 'project-card');
-            const imageWrap = this.createElement('div', 'project-image');
-            const image = document.createElement('img');
-
-            image.src = cardData.image || '';
-            image.alt = cardData.alt || 'Portfolio capability image';
-            image.loading = 'lazy';
-            image.decoding = 'async';
-            image.onerror = () => {
-                if (cardData.fallbackImage && image.src.indexOf(cardData.fallbackImage) === -1) {
-                    image.src = cardData.fallbackImage;
-                    return;
-                }
-                image.style.display = 'none';
-            };
-
-            const info = this.createElement('div', 'project-info');
-            const title = this.createElement('h4', 'project-name', cardData.title || '');
-            const description = this.createElement('p', 'project-description', cardData.description || '');
-            const techWrap = this.createElement('div', 'project-tech');
-
-            (cardData.tags || []).forEach((tagText) => {
-                const tag = this.createElement('span', '', tagText);
-                techWrap.appendChild(tag);
-            });
-
-            imageWrap.appendChild(image);
-            info.appendChild(title);
-            info.appendChild(description);
-            info.appendChild(techWrap);
-            card.appendChild(imageWrap);
-            card.appendChild(info);
-            impactGrid.appendChild(card);
-        });
-    }
-
-    // Smooth scroll with requestAnimationFrame for better performance
-    setupSmoothScroll() {
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', (e) => {
-                e.preventDefault();
-                const target = document.querySelector(anchor.getAttribute('href'));
-                if (target) {
-                    const offset = 80;
-                    const targetPosition = target.offsetTop - offset;
-                    this.smoothScrollTo(targetPosition);
-                }
-            });
-        });
-    }
-
-    smoothScrollTo(target) {
-        const start = window.pageYOffset;
-        const distance = target - start;
-        const duration = 800;
-        let startTime = null;
-
-        const animation = (currentTime) => {
-            if (startTime === null) startTime = currentTime;
-            const timeElapsed = currentTime - startTime;
-            const run = this.easeInOutCubic(timeElapsed, start, distance, duration);
-            window.scrollTo(0, run);
-            if (timeElapsed < duration) requestAnimationFrame(animation);
-        };
-
-        requestAnimationFrame(animation);
-    }
-
-    easeInOutCubic(t, b, c, d) {
-        t /= d / 2;
-        if (t < 1) return c / 2 * t * t * t + b;
-        t -= 2;
-        return c / 2 * (t * t * t + 2) + b;
-    }
-
-    // Throttled scroll handler for navbar
-    setupNavbar() {
-        let ticking = false;
-        
-        window.addEventListener('scroll', () => {
-            if (!ticking) {
-                window.requestAnimationFrame(() => {
-                    const currentScroll = window.pageYOffset;
-                    
-                    if (currentScroll > 50) {
-                        this.navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
-                        this.navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-                    } else {
-                        this.navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.8)';
-                        this.navbar.style.boxShadow = 'none';
-                    }
-                    
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        });
-    }
-
-    // Active navigation highlighting
-    setupActiveNavigation() {
-        let ticking = false;
-        
-        window.addEventListener('scroll', () => {
-            if (!ticking) {
-                window.requestAnimationFrame(() => {
-                    let current = '';
-                    
-                    this.sections.forEach(section => {
-                        const sectionTop = section.offsetTop;
-                        if (window.pageYOffset >= sectionTop - 150) {
-                            current = section.getAttribute('id');
-                        }
-                    });
-
-                    this.navLinks.forEach(link => {
-                        link.style.color = '';
-                        if (link.getAttribute('href') === `#${current}`) {
-                            link.style.color = 'var(--primary)';
-                        }
-                    });
-                    
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        });
-    }
-
-    // Intersection Observer for staggered reveal animations
-    setupAnimations() {
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-            return;
-        }
-
-        const targets = document.querySelectorAll(
-            '.section-header, .proof-card, .highlight-item, .skill-card, .experience-card, .project-card, .education-card, .contact-method, .reference-card, .security-card, .security-status-item'
-        );
-
-        targets.forEach((el) => {
-            el.classList.add('reveal-in-init');
-        });
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-
-                    const index = Number(entry.target.dataset.revealIndex || 0);
-                    entry.target.style.transitionDelay = `${Math.min(index * 45, 240)}ms`;
-                    entry.target.classList.add('reveal-in');
-                    observer.unobserve(entry.target);
-                });
-            },
-            { threshold: 0.14, rootMargin: '0px 0px -8% 0px' }
-        );
-
-        targets.forEach((el, index) => {
-            el.dataset.revealIndex = String(index % 6);
-            observer.observe(el);
-        });
-    }
-
-    // Parallax effect with throttling - disabled to prevent issues
-    setupParallax() {
-        // Parallax disabled for stability
-        // Can be re-enabled if needed with reduced intensity
-    }
-
-    setupHeadingTypewriter() {
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const titles = document.querySelectorAll('.section-title');
-        if (!titles.length) return;
-
-        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-            return;
-        }
-
-        const runTypewriter = (el) => {
-            if (el.dataset.typed === 'true') return;
-
-            const fullText = el.dataset.fullText || el.textContent.trim();
-            if (!fullText) return;
-
-            el.dataset.fullText = fullText;
-            el.setAttribute('aria-label', fullText);
-            el.textContent = '';
-            el.classList.add('is-typing');
-
-            let index = 0;
-            const step = () => {
-                if (index <= fullText.length) {
-                    el.textContent = fullText.slice(0, index);
-                    index += 1;
-                    window.setTimeout(step, 20);
-                    return;
-                }
-
-                el.classList.remove('is-typing');
-                el.dataset.typed = 'true';
-            };
-
-            step();
-        };
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    runTypewriter(entry.target);
-                    observer.unobserve(entry.target);
-                });
-            },
-            { threshold: 0.32 }
-        );
-
-        titles.forEach((el) => {
-            el.classList.add('typewriter-ready');
-            observer.observe(el);
-        });
-    }
-
-    setupCommandPalette() {
-        if (!this.commandPalette || !this.commandInput || !this.commandOutput) {
-            return;
-        }
-
-        const sectionCommands = {
-            home: '#home',
-            about: '#about',
-            skills: '#skills',
-            security: '#security',
-            experience: '#experience',
-            projects: '#projects',
-            education: '#education',
-            contact: '#contact'
-        };
-
-        const commandNames = [...Object.keys(sectionCommands), 'help'];
-        let activeSuggestion = '';
-
-        const focusInput = () => {
-            window.setTimeout(() => {
-                this.commandInput.focus();
-                this.commandInput.select();
-            }, 40);
-        };
-
-        const openPalette = () => {
-            if (this.paletteOpen) return;
-            this.paletteOpen = true;
-            this.commandPalette.classList.add('is-open');
-            this.commandPalette.setAttribute('aria-hidden', 'false');
-            focusInput();
-        };
-
-        const closePalette = () => {
-            if (!this.paletteOpen) return;
-            this.paletteOpen = false;
-            this.commandPalette.classList.remove('is-open');
-            this.commandPalette.setAttribute('aria-hidden', 'true');
-        };
-
-        const runCommand = (rawInput) => {
-            const command = (rawInput || '').trim().toLowerCase();
-            if (!command) {
-                this.commandOutput.textContent = 'enter a command.';
-                return;
-            }
-
-            if (command === 'help') {
-                this.commandOutput.textContent = 'available: home, about, skills, security, experience, projects, education, contact.';
-                return;
-            }
-
-            const selector = sectionCommands[command];
-            if (!selector) {
-                this.commandOutput.textContent = `unknown command: ${command}`;
-                return;
-            }
-
-            const target = document.querySelector(selector);
-            if (!target) {
-                this.commandOutput.textContent = `target not found: ${command}`;
-                return;
-            }
-
-            this.commandOutput.textContent = `executing: ${command}`;
-            closePalette();
-            const offset = 80;
-            this.smoothScrollTo(target.offsetTop - offset);
-        };
-
-        const updateSuggestion = (rawValue) => {
-            const value = (rawValue || '').trim().toLowerCase();
-            if (!value) {
-                activeSuggestion = '';
-                this.commandOutput.textContent = 'type a command and press Enter.';
-                return;
-            }
-
-            const exact = commandNames.find((cmd) => cmd === value);
-            if (exact) {
-                activeSuggestion = exact;
-                this.commandOutput.textContent = `ready: ${exact}`;
-                return;
-            }
-
-            const startsWith = commandNames.filter((cmd) => cmd.startsWith(value));
-            if (startsWith.length) {
-                activeSuggestion = startsWith[0];
-                this.commandOutput.textContent = `suggestion: ${startsWith.join(', ')}`;
-                return;
-            }
-
-            activeSuggestion = '';
-            this.commandOutput.textContent = `unknown command: ${value}`;
-        };
-
-        document.addEventListener('keydown', (event) => {
-            const tag = (event.target && event.target.tagName) ? event.target.tagName.toLowerCase() : '';
-            const isTypingContext = tag === 'input' || tag === 'textarea' || event.target.isContentEditable;
-
-            if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !isTypingContext) {
-                event.preventDefault();
-                openPalette();
-                return;
-            }
-
-            if (event.key === 'Escape' && this.paletteOpen) {
-                event.preventDefault();
-                closePalette();
-            }
-        });
-
-        this.commandInput.addEventListener('keydown', (event) => {
-            if (event.key === 'Tab') {
-                event.preventDefault();
-                if (activeSuggestion) {
-                    this.commandInput.value = activeSuggestion;
-                    updateSuggestion(activeSuggestion);
-                }
-                return;
-            }
-
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                runCommand(this.commandInput.value);
-                this.commandInput.value = '';
-                updateSuggestion('');
-            }
-
-            if (event.key === 'Escape') {
-                event.preventDefault();
-                closePalette();
-            }
-        });
-
-        this.commandInput.addEventListener('input', () => {
-            updateSuggestion(this.commandInput.value);
-        });
-
-        this.commandPalette.addEventListener('click', (event) => {
-            if (event.target === this.commandPalette) {
-                closePalette();
-            }
-
-            const chip = event.target.closest('.command-chip');
-            if (chip) {
-                const command = chip.getAttribute('data-command') || '';
-                runCommand(command);
-            }
-        });
-    }
-
-    setupSecurityStatusTicker() {
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReducedMotion) {
-            return;
-        }
-
-        const targets = Array.from(document.querySelectorAll('.status-value[data-rotate]'));
-        if (!targets.length) {
-            return;
-        }
-
-        const pools = targets.map((el) => {
-            const values = (el.dataset.rotate || '')
-                .split('|')
-                .map((v) => v.trim())
-                .filter(Boolean);
-            return { el, values, index: 0 };
-        });
-
-        window.setInterval(() => {
-            pools.forEach((pool) => {
-                if (!pool.values.length) return;
-                pool.index = (pool.index + 1) % pool.values.length;
-                pool.el.classList.remove('status-flip');
-                void pool.el.offsetWidth;
-                pool.el.textContent = pool.values[pool.index];
-                pool.el.classList.add('status-flip');
-            });
-        }, 2200);
-    }
-
-    // Native lazy loading with fallback
-    setupLazyLoading() {
-        if ('loading' in HTMLImageElement.prototype) {
-            const images = document.querySelectorAll('img[src]');
-            images.forEach(img => {
-                if (!img.hasAttribute('loading')) {
-                    img.loading = 'lazy';
-                }
-            });
-        } else {
-            // Fallback for older browsers
-            const imageObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const img = entry.target;
-                        img.src = img.dataset.src;
-                        imageObserver.unobserve(img);
-                    }
-                });
-            });
-
-            document.querySelectorAll('img[data-src]').forEach(img => {
-                imageObserver.observe(img);
-            });
-        }
-    }
-
-    setupResumeFallback() {
-        const resumeLinks = document.querySelectorAll('a[href="resume/Sabin_Khatri_Resume.pdf"]');
-        if (!resumeLinks.length) return;
-
-        if (!window.location.protocol.startsWith('http')) {
-            return;
-        }
-
-        fetch('resume/Sabin_Khatri_Resume.pdf', { method: 'HEAD', cache: 'no-store' })
-            .then((response) => {
-                if (response.ok) return;
-
-                resumeLinks.forEach((link) => {
-                    link.classList.add('disabled-download');
-                    link.setAttribute('aria-disabled', 'true');
-                    link.addEventListener('click', (event) => {
-                        event.preventDefault();
-                        alert('Resume is temporarily unavailable. Please contact me at khatrisa9@gmail.com.');
-                    });
-                });
-            })
-            .catch(() => {
-                // Network checks can fail in some environments; keep links functional.
-            });
-    }
-}
-
-function setupTerminalBootLoader() {
-    const loader = document.getElementById('boot-loader');
-    if (!loader) {
-        return () => {};
-    }
-
-    const commandEl = document.getElementById('boot-command');
-    const statusEl = document.getElementById('boot-status');
-    const loadingEl = document.getElementById('boot-loading');
-    const asciiEl = document.getElementById('boot-ascii');
-
-    const startTime = Date.now();
-    let hidden = false;
-    document.body.classList.add('booting');
-
-    const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
-
-    const runTerminalAnimation = async () => {
-        if (!commandEl || !statusEl || !loadingEl || !asciiEl) {
-            return;
-        }
-
-        const commandText = './sh startup.sh';
-        statusEl.textContent = 'initializing shell...';
-        loadingEl.textContent = 'loading...';
-
-        for (const char of commandText) {
-            commandEl.textContent += char;
-            await sleep(55);
-        }
-
-        await sleep(160);
-        statusEl.textContent = 'executing startup script...';
-        asciiEl.classList.add('is-visible');
-
-        const frames = ['loading.', 'loading..', 'loading...'];
-        for (let i = 0; i < 8; i += 1) {
-            loadingEl.textContent = frames[i % frames.length];
-            await sleep(120);
-        }
-
-        statusEl.textContent = 'interface ready.';
-        loadingEl.textContent = 'done.';
+{
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const year = document.getElementById('year');
+    if (year) year.textContent = String(new Date().getFullYear());
+
+    /* ---------- Network plan: the visitor's cursor is a packet ---------- */
+    const plan = document.getElementById('plan');
+    const svg = plan ? plan.querySelector('svg') : null;
+    const packet = document.getElementById('packet');
+    const log = document.getElementById('fwlog');
+    const tally = document.getElementById('tally');
+
+    const ZONE_NAMES = { inet: 'Internet', dmz: 'DMZ', lan: 'User LAN', sec: 'Device VLAN' };
+    // [allowed?, what FW-01 says] for a packet moving from one zone to another
+    const RULES = {
+        'inet>dmz': [true, 'HTTPS to WEB-01 allowed (rule 10). Nothing else gets in.'],
+        'inet>lan': [false, 'Internet to user LAN: no rule matches. Default deny.'],
+        'inet>sec': [false, 'Internet to device VLAN: default deny. Those devices are never exposed.'],
+        'dmz>inet': [true, 'WEB-01 replying to the internet.'],
+        'dmz>lan': [false, 'The DMZ can’t open connections into the LAN. If WEB-01 is hacked, it stops there.'],
+        'dmz>sec': [false, 'DMZ to device VLAN: denied.'],
+        'lan>inet': [true, 'Outbound web from the LAN, inspected.'],
+        'lan>dmz': [true, 'LAN to WEB-01 on 443.'],
+        'lan>sec': [false, 'Users can’t reach the cameras or door controller directly.'],
+        'sec>inet': [false, 'Device VLAN has no internet access. No phoning home.'],
+        'sec>lan': [false, 'Devices can’t start connections to users.'],
+        'sec>dmz': [false, 'Device VLAN to DMZ: denied.']
     };
 
-    const animationPromise = runTerminalAnimation();
+    let lastZone = null;
+    let allowed = 0;
+    let blocked = 0;
 
-    const hideLoader = () => {
-        if (hidden) return;
-        hidden = true;
-        loader.classList.add('is-hidden');
-        document.body.classList.remove('booting');
-        window.setTimeout(() => {
-            loader.remove();
-        }, 460);
+    const stamp = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+
+    const addLog = (ok, text) => {
+        if (!log) return;
+        const li = document.createElement('li');
+        li.className = ok === null ? 'info' : ok ? 'allow' : 'block';
+        const t = document.createElement('time');
+        t.textContent = stamp();
+        const tag = document.createElement('b');
+        tag.textContent = ok === null ? 'INFO' : ok ? 'ALLOW' : 'BLOCK';
+        const msg = document.createElement('span');
+        msg.textContent = text;
+        li.append(t, tag, msg);
+        log.prepend(li);
+        while (log.children.length > 4) log.lastElementChild.remove();
     };
 
-    const hideWhenReady = async () => {
-        await animationPromise;
-        const elapsed = Date.now() - startTime;
-        const minimumVisible = 2000;
-        const wait = Math.max(0, minimumVisible - elapsed);
-        window.setTimeout(hideLoader, wait);
+    const zoneAt = (p) => {
+        if (p.x >= 20 && p.x < 144) return 'inet';
+        if (p.x >= 144 && p.x < 176) return 'fw';
+        if (p.x >= 176 && p.x <= 600 && p.y >= 20 && p.y <= 440) {
+            if (p.y < 147) return 'dmz';
+            if (p.y < 299) return 'lan';
+            return 'sec';
+        }
+        return null;
     };
 
-    if (document.readyState === 'complete') {
-        hideWhenReady();
-    } else {
-        window.addEventListener('load', hideWhenReady, { once: true });
-        window.setTimeout(hideWhenReady, 3200);
+    const flash = (zone, cls) => {
+        const r = svg.querySelector(`.zone[data-zone="${zone}"]`);
+        if (!r) return;
+        r.classList.remove('allow', 'block');
+        void r.getBoundingClientRect();
+        r.classList.add(cls);
+    };
+
+    // origin = where the packet legitimately is; here = where the cursor is
+    let here = null;
+    const movePacket = (p) => {
+        packet.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+        const z = zoneAt(p);
+        svg.querySelectorAll('.zone').forEach((r) => r.classList.toggle('here', r.dataset.zone === z));
+        if (!z || z === 'fw' || z === here) return;
+        here = z;
+        if (!lastZone) { lastZone = z; return; }
+        if (z === lastZone) { packet.classList.remove('dead'); return; }
+        const rule = RULES[`${lastZone}>${z}`];
+        if (!rule) return;
+        const [ok, text] = rule;
+        if (ok) allowed += 1; else blocked += 1;
+        addLog(ok, `${ZONE_NAMES[lastZone]} \u2192 ${ZONE_NAMES[z]}. ${text}`);
+        packet.classList.toggle('dead', !ok);
+        flash(z, ok ? 'allow' : 'block');
+        if (ok) lastZone = z;   // a blocked packet never arrives
+        if (tally) tally.textContent = `${allowed} allowed, ${blocked} blocked`;
+    };
+
+    if (svg && packet) {
+        const toPlan = (evt) => {
+            const pt = svg.createSVGPoint();
+            pt.x = evt.clientX; pt.y = evt.clientY;
+            const m = svg.getScreenCTM();
+            return m ? pt.matrixTransform(m.inverse()) : null;
+        };
+        const onMove = (evt) => { const p = toPlan(evt); if (p) movePacket(p); };
+        svg.addEventListener('pointermove', onMove);
+        svg.addEventListener('pointerdown', onMove);
+        svg.addEventListener('pointerleave', () => {
+            svg.querySelectorAll('.zone').forEach((r) => r.classList.remove('here'));
+        });
+        addLog(null, 'FW-01 up. Default deny. Waiting for traffic.');
+
+        const io = new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) { plan.classList.add('drawn'); io.disconnect(); }
+        }, { threshold: 0.3 });
+        io.observe(plan);
     }
 
-    return hideLoader;
-}
+    /* ---------- Nav state and sheet indicator ---------- */
+    const nav = document.getElementById('nav');
+    const links = Array.from(document.querySelectorAll('.nav-links a'));
+    const sheets = Array.from(document.querySelectorAll('[data-sheet]'));
+    const indicator = document.getElementById('sheet-indicator');
 
-// Initialize app when DOM is ready
-function initApp() {
-    const hideBootLoader = setupTerminalBootLoader();
+    const onScroll = () => {
+        let current = null;
+        sheets.forEach((s) => { if (s.getBoundingClientRect().top < 160) current = s; });
+        links.forEach((a) => a.classList.toggle('active', current && a.getAttribute('href') === `#${current.id}`));
+        if (indicator) indicator.textContent = current ? current.dataset.sheet : 'N-101 Overview';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
-    try {
-        // Ensure all content is visible and remove any inline opacity styles
-        const allContent = document.querySelectorAll('*');
-        allContent.forEach(el => {
-            if (el.style.opacity === '0') {
-                el.style.opacity = '';
-            }
-        });
-        
-        new PortfolioApp();
-    } catch (error) {
-        console.error('Error initializing portfolio app:', error);
-        // Fallback: ensure everything is visible
-        const allContent = document.querySelectorAll('*');
-        allContent.forEach(el => {
-            if (el.style.opacity === '0') {
-                el.style.opacity = '';
-            }
-        });
-        
-        // Basic functionality without advanced features
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', (e) => {
-                e.preventDefault();
-                const target = document.querySelector(anchor.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
+    /* ---------- "/" jump to sheet ---------- */
+    const palette = document.getElementById('palette');
+    const input = document.getElementById('palette-input');
+    const list = document.getElementById('palette-list');
+    const targets = [['top', 'N-101', 'Overview'], ...sheets.map((s) => {
+        const [code, ...rest] = s.dataset.sheet.split(' ');
+        return [s.id, code, rest.join(' ')];
+    })];
+    let matches = targets;
+    let sel = 0;
 
-        // If initialization fails, still reveal the page.
-        hideBootLoader();
+    const go = (id) => {
+        close();
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const render = () => {
+        list.innerHTML = '';
+        matches.forEach(([id, code, name], i) => {
+            const li = document.createElement('li');
+            const b = document.createElement('button');
+            b.type = 'button';
+            if (i === sel) b.className = 'sel';
+            const tag = document.createElement('b');
+            tag.textContent = code;
+            b.appendChild(tag);
+            b.appendChild(document.createTextNode(name));
+            b.addEventListener('click', () => go(id));
+            li.appendChild(b);
+            list.appendChild(li);
+        });
+    };
+    function open() {
+        palette.classList.add('open');
+        palette.setAttribute('aria-hidden', 'false');
+        input.value = '';
+        matches = targets; sel = 0; render();
+        setTimeout(() => input.focus(), 10);
     }
-}
+    function close() {
+        palette.classList.remove('open');
+        palette.setAttribute('aria-hidden', 'true');
+    }
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initApp);
-} else {
-    initApp();
+    if (palette && input && list) {
+        document.getElementById('open-palette')?.addEventListener('click', open);
+        document.addEventListener('keydown', (e) => {
+            const typing = /input|textarea/i.test(e.target.tagName) || e.target.isContentEditable;
+            if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); open(); }
+            else if (e.key === 'Escape' && palette.classList.contains('open')) close();
+        });
+        input.addEventListener('input', () => {
+            const q = input.value.trim().toLowerCase();
+            matches = targets.filter(([id, code, name]) =>
+                name.toLowerCase().includes(q) || code.toLowerCase().includes(q) || id.includes(q));
+            sel = 0; render();
+        });
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, matches.length - 1); render(); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); render(); }
+            else if (e.key === 'Enter' && matches[sel]) { e.preventDefault(); go(matches[sel][0]); }
+        });
+        palette.addEventListener('click', (e) => { if (e.target === palette) close(); });
+    }
 }

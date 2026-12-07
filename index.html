@@ -3,620 +3,534 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sabin Khatri - IT Technician focused on hardware repair, IT Security, Red Team mindset, networking, and secure systems support with hands-on operational experience.">
-    <meta name="keywords" content="Sabin Khatri, IT Technician, Hardware Repair, Computer Repair, Troubleshooting, Networking, IT Support, Cybersecurity, Red Team, IT Security, Active Directory, Sudbury">
+    <title>Sabin Khatri | Cybersecurity &amp; Security Systems</title>
+    <meta name="description" content="Sabin Khatri, cybersecurity and security systems technician in Sudbury, Ontario. BSc in Ethical Hacking, CompTIA Security+, postgrad certificate in Cybersecurity. Builder of Camera Finder.">
     <meta name="author" content="Sabin Khatri">
-    <title>Sabin Khatri | IT Technician, Hardware Repair, and IT Security</title>
+    <meta property="og:title" content="Sabin Khatri | Cybersecurity &amp; Security Systems">
+    <meta property="og:description" content="I think like an attacker and work like a technician.">
+    <meta property="og:image" content="images/optimized/PROFILE.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/base.css?v=20260405a">
-    <link rel="stylesheet" href="styles/sections.css?v=20260405a">
-    <link rel="stylesheet" href="styles/responsive.css?v=20260405a">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css?v=20261207c">
 </head>
 <body>
-    <div id="boot-loader" class="boot-loader" aria-hidden="true">
-        <div class="boot-terminal">
-            <div class="boot-header">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
-                <span class="boot-title">terminal</span>
-            </div>
-            <div class="boot-body">
-                <p class="boot-line boot-line-command">
-                    <span class="boot-prompt">$</span>
-                    <span id="boot-command"></span><span class="boot-cursor">|</span>
-                </p>
-                <p class="boot-line boot-line-status" id="boot-status">initializing shell...</p>
-                <pre class="boot-ascii" id="boot-ascii">
-  ____    _    ____ ___ _   _   _  __ _   _    _  _____ ____  ___
- / ___|  / \  | __ )_ _| \ | | | |/ /| | | |  / \|_   _|  _ \|_ _|
- \___ \ / _ \ |  _ \| ||  \| | | ' / | |_| | / _ \ | | | |_) || |
-  ___) / ___ \| |_) | || |\  | | . \ |  _  |/ ___ \| | |  _ < | |
- |____/_/   \_\____/___|_| \_| |_|\_\|_| |_/_/   \_\_| |_| \_\___|
-                </pre>
-                <p class="boot-line boot-line-muted" id="boot-loading">loading...</p>
-            </div>
-        </div>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- Drawing border with zone markers, like a real plan sheet -->
+    <div class="sheet-border" aria-hidden="true">
+        <div class="zones zones-top"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+        <div class="zones zones-side"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
     </div>
 
-    <div id="command-palette" class="command-palette" aria-hidden="true">
-        <div class="command-panel" role="dialog" aria-modal="true" aria-labelledby="command-title">
-            <div class="command-head">
-                <span class="command-title" id="command-title">terminal command palette</span>
-                <span class="command-hint">press Esc to close</span>
-            </div>
-            <div class="command-input-wrap">
-                <span class="command-prompt">$</span>
-                <input id="command-input" class="command-input" type="text" autocomplete="off" spellcheck="false" placeholder="type: home, about, skills, security, projects, contact, help" aria-label="Command input" />
-            </div>
-            <p id="command-output" class="command-output" aria-live="polite">type a command and press Enter.</p>
-            <div class="command-quick-list">
-                <button type="button" class="command-chip" data-command="home">home</button>
-                <button type="button" class="command-chip" data-command="about">about</button>
-                <button type="button" class="command-chip" data-command="skills">skills</button>
-                <button type="button" class="command-chip" data-command="security">security</button>
-                <button type="button" class="command-chip" data-command="experience">experience</button>
-                <button type="button" class="command-chip" data-command="projects">projects</button>
-                <button type="button" class="command-chip" data-command="education">education</button>
-                <button type="button" class="command-chip" data-command="contact">contact</button>
-                <button type="button" class="command-chip" data-command="help">help</button>
-            </div>
-        </div>
-    </div>
-
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
-    <!-- Navigation -->
-    <nav class="navbar" aria-label="Primary">
-        <div class="nav-container">
-            <div class="logo">
-                <span class="logo-text">SK</span>
-                <span class="logo-dot"></span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#security">Security</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Capabilities</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact" class="nav-cta">Contact</a></li>
+    <header class="nav" id="nav">
+        <a href="#top" class="brand">
+            <svg viewBox="0 0 32 32" class="brand-mark" aria-hidden="true"><rect x="2" y="2" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 22 L8 10 L16 18 L24 10 L24 22" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Sabin Khatri</span>
+        </a>
+        <nav aria-label="Sheets">
+            <ul class="nav-links">
+                <li><a href="#about"><b>A-101</b> About</a></li>
+                <li><a href="#security"><b>S-101</b> Security</a></li>
+                <li><a href="#work"><b>E-201</b> Work</a></li>
+                <li><a href="#apps"><b>E-301</b> Apps</a></li>
+                <li><a href="#projects"><b>E-302</b> Projects</a></li>
+                <li><a href="#skills"><b>L-001</b> Legend</a></li>
+                <li><a href="#education"><b>R-001</b> Revisions</a></li>
+                <li><a href="#contact"><b>T-001</b> Contact</a></li>
             </ul>
-        </div>
-    </nav>
+        </nav>
+        <button class="jump" type="button" id="open-palette" aria-label="Jump to a sheet">
+            Press <kbd>/</kbd>
+        </button>
+    </header>
 
-    <main id="main-content">
+    <main id="main">
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-background-image">
-            <img src="images/optimized/PROFILE.jpeg" alt="Portrait of Sabin Khatri" class="hero-bg-img" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='images/PROFILE.jpeg';">
-            <div class="hero-overlay"></div>
-        </div>
-        <div class="hero-content">
-            <div class="hero-text">
-                <div class="hero-badge">
-                    <span>👋 Hello, I am</span>
-                </div>
-                <h1 class="hero-title">
-                    <span class="title-line">Sabin Khatri</span>
-                </h1>
-                <p class="hero-subtitle">
-                    IT Technician, Hardware Repair, Red Team Mindset, and IT Security
+        <!-- ============ HERO / SHEET N-101 ============ -->
+        <section class="hero" id="top">
+            <div class="hero-copy">
+                <p class="sheet-no">Sheet N-101 &nbsp;/&nbsp; Sudbury, Ontario</p>
+                <h1>I think like an attacker and work like a technician.</h1>
+                <p class="lede">
+                    I'm Sabin. I have a degree in ethical hacking, CompTIA Security+ and a
+                    postgrad certificate in cybersecurity. Day to day I'm a technician at
+                    AC Technical, securing the physical side of things and the networks it
+                    runs on.
                 </p>
-                <p class="hero-description">
-                    IT Technician with 2+ years of hands-on experience in hardware diagnostics,
-                    computer repair, device setup, and network troubleshooting. Also experienced in
-                    endpoint security, IT security practices, and systems administration, with
-                    CompTia Security+ certification and practical delivery across business and
-                    institutional environments.
-                </p>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">2+</span>
-                        <span class="stat-label">Years Experience</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">CompTia</span>
-                        <span class="stat-label">Security+</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">Red Team</span>
-                        <span class="stat-label">IT Security Focus</span>
-                    </div>
-                </div>
-                <div class="hero-contact">
-                    <div class="hero-buttons">
-                        <a href="mailto:khatrisa9@gmail.com" class="contact-btn primary">
-                            <span>Get In Touch</span>
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <path d="M5 10H15M15 10L11 6M15 10L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                        </a>
-                        <a href="resume/Sabin_Khatri_Resume.pdf" download="Sabin_Khatri_Resume.pdf" class="contact-btn secondary">
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <path d="M17.5 12.5V15.8333C17.5 16.2754 17.3244 16.6993 17.0118 17.0118C16.6993 17.3244 16.2754 17.5 15.8333 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V12.5M13.3333 8.33333L10 11.6667M10 11.6667L6.66667 8.33333M10 11.6667V2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <span>Download Resume</span>
-                        </a>
-                        <a href="#contact" class="contact-btn tertiary">
-                            <span>Open to Work</span>
-                        </a>
-                    </div>
-                    <div class="contact-info">
-                        <a href="tel:+14372990519">+1 437 299 0519</a>
-                        <span>•</span>
-                        <a href="mailto:khatrisa9@gmail.com">khatrisa9@gmail.com</a>
-                        <span>•</span>
-                        <span>Sudbury, Ontario</span>
-                    </div>
+                <div class="actions">
+                    <a href="mailto:khatrisa9@gmail.com" class="btn btn-ink">Email me</a>
+                    <a href="resume/Sabin_Khatri_Resume.pdf" class="btn btn-line" download>Resume (PDF)</a>
+                    <a href="https://github.com/saw-bean" class="btn btn-quiet" target="_blank" rel="noopener">GitHub</a>
                 </div>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="section about-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">About Me</span>
-                <h2 class="section-title">IT Technician Focus with Hardware Repair, Red Team, and IT Security</h2>
-            </div>
-            <div class="about-content">
-                <div class="about-image-wrapper">
-                    <div class="about-image">
-                        <img src="images/optimized/about-work.jpg" alt="Secure workstation and network operations environment" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/about-work.jpg';">
-                        <div class="image-overlay"></div>
-                    </div>
-                    <div class="about-badge">
-                        <span class="badge-icon">🔒</span>
-                        <div>
-                            <span class="badge-title">CompTia Security+</span>
-                            <span class="badge-subtitle">Certified Professional</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-text">
-                    <p class="about-intro">
-                        I bring a practical IT Technician approach to day-to-day support by diagnosing
-                        hardware issues quickly, repairing and configuring systems, improving network
-                        reliability, and applying IT security and Red Team-informed thinking to reduce
-                        risk. I am organized, dependable, and comfortable working independently across
-                        hardware, networking, and secure IT support.
+            <figure class="plan" id="plan">
+                <svg viewBox="0 0 620 460" role="img" aria-labelledby="plan-title plan-desc">
+                    <title id="plan-title">Network security plan of a sample office</title>
+                    <desc id="plan-desc">The internet sits outside firewall FW-01. Inside are a DMZ with a web server, a user LAN with workstations and a domain controller, and a locked-down device VLAN with cameras, a recorder and a door controller. Moving your cursor between zones shows which traffic the firewall allows or blocks.</desc>
+                    <defs>
+                        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                            <line x1="0" y1="0" x2="0" y2="6" stroke="#1b1d21" stroke-width="1.6"/>
+                        </pattern>
+                    </defs>
+
+                    <!-- zones (hit areas + highlight) -->
+                    <rect class="zone" data-zone="inet" x="20" y="20" width="118" height="420"/>
+                    <rect class="zone" data-zone="dmz"  x="176" y="26" width="418" height="118"/>
+                    <rect class="zone" data-zone="lan"  x="176" y="150" width="418" height="146"/>
+                    <rect class="zone" data-zone="sec"  x="176" y="302" width="418" height="132"/>
+
+                    <!-- internet edge -->
+                    <rect x="20" y="20" width="118" height="420" fill="none" stroke="#1b1d21" stroke-width="1.5" stroke-dasharray="6 5"/>
+                    <!-- building shell -->
+                    <rect x="176" y="20" width="424" height="420" fill="none" stroke="url(#hatch)" stroke-width="12"/>
+                    <rect x="170" y="14" width="436" height="432" fill="none" stroke="#1b1d21" stroke-width="1.5"/>
+                    <!-- zone walls -->
+                    <path d="M176 147 H600 M176 299 H600" stroke="#1b1d21" stroke-width="5"/>
+
+                    <!-- firewall -->
+                    <g class="fw">
+                        <rect x="144" y="20" width="26" height="420" fill="#1b1d21"/>
+                        <g fill="#fdfdfb">
+                            <rect x="148" y="30" width="18" height="8"/><rect x="148" y="44" width="8" height="8"/><rect x="160" y="44" width="6" height="8"/>
+                            <rect x="148" y="58" width="18" height="8"/><rect x="148" y="72" width="8" height="8"/><rect x="160" y="72" width="6" height="8"/>
+                        </g>
+                        <text x="157" y="246" transform="rotate(-90 157 246)">FW-01 &middot; default deny</text>
+                    </g>
+
+                    <!-- cables -->
+                    <g class="cables" fill="none">
+                        <path class="run" d="M170 90 H230"/>
+                        <path class="run" d="M170 222 H230"/>
+                        <path class="run" d="M170 372 H230"/>
+                    </g>
+
+                    <!-- zone labels -->
+                    <g class="zlabels">
+                        <text x="79" y="50">Internet</text>
+                        <text x="590" y="46" text-anchor="end">DMZ, VLAN 10</text>
+                        <text x="590" y="172" text-anchor="end">User LAN, VLAN 20</text>
+                        <text x="590" y="324" text-anchor="end">Device VLAN 30</text>
+                    </g>
+
+                    <!-- devices -->
+                    <g class="dev">
+                        <!-- internet "hosts" -->
+                        <circle cx="79" cy="150" r="16"/><circle cx="66" cy="160" r="12"/><circle cx="94" cy="161" r="12"/>
+                        <text x="79" y="192">Anyone</text>
+
+                        <rect x="232" y="72" width="60" height="38"/><path d="M240 84 H284 M240 94 H284"/>
+                        <text x="262" y="126">WEB-01</text>
+
+                        <rect x="232" y="200" width="60" height="44"/><path d="M240 212 H284 M240 222 H284 M240 232 H284"/>
+                        <text x="262" y="262">DC-01 (AD)</text>
+                        <g transform="translate(340 206)"><rect width="38" height="26"/><path d="M12 32 H26 M19 26 V32"/></g>
+                        <g transform="translate(400 206)"><rect width="38" height="26"/><path d="M12 32 H26 M19 26 V32"/></g>
+                        <g transform="translate(460 206)"><rect width="38" height="26"/><path d="M12 32 H26 M19 26 V32"/></g>
+                        <text x="419" y="262">Workstations</text>
+
+                        <rect x="232" y="352" width="60" height="38"/><path d="M240 364 H284 M240 374 H284"/>
+                        <text x="262" y="406">NVR</text>
+                        <g transform="translate(340 360)"><rect width="22" height="14" rx="2"/><rect x="22" y="3" width="6" height="8"/></g>
+                        <g transform="translate(396 360)"><rect width="22" height="14" rx="2"/><rect x="22" y="3" width="6" height="8"/></g>
+                        <text x="384" y="396">Cameras</text>
+                        <g transform="translate(470 352)"><rect width="30" height="34"/><circle cx="15" cy="17" r="5"/></g>
+                        <text x="485" y="406">Door ctrl</text>
+                    </g>
+
+                    <!-- redline markup -->
+                    <g class="redline">
+                        <text x="40" y="300" class="hand">try to</text>
+                        <text x="40" y="326" class="hand">get in</text>
+                        <path d="M98 318 C 120 330, 128 352, 132 370" fill="none"/>
+                        <path d="M126 364 L132 372 L136 362" fill="none"/>
+                    </g>
+
+                    <!-- the visitor's packet -->
+                    <g id="packet" class="packet" transform="translate(-40 -40)">
+                        <circle r="9"/>
+                        <path d="M-4 -4 L4 4 M4 -4 L-4 4" class="x"/>
+                    </g>
+                </svg>
+                <figcaption>
+                    <span class="hint-mouse">Your cursor is a packet. Move it through the network.</span><span class="hint-touch">Tap the zones to send a packet.</span>
+                    <span class="tally" id="tally">0 allowed, 0 blocked</span>
+                </figcaption>
+                <ol class="fwlog" id="fwlog" aria-live="polite" aria-label="Firewall log"></ol>
+                <p class="sample-note hand">a sample network, not a real client</p>
+            </figure>
+        </section>
+
+        <!-- ============ A-101 ABOUT ============ -->
+        <section class="sheet" id="about" data-sheet="A-101 About">
+            <header class="sheet-head"><span class="sheet-tag">A-101</span><h2>About</h2></header>
+            <div class="about-grid">
+                <figure class="site-photo">
+                    <img src="images/optimized/PROFILE.jpeg" alt="Sabin Khatri" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/PROFILE.jpeg';">
+                    <figcaption class="hand">site photo, the tech himself</figcaption>
+                </figure>
+                <div class="prose">
+                    <p class="big">
+                        I studied ethical hacking because I wanted to know how systems actually get
+                        broken into. That habit stuck. Whether it's a laptop, a user account or a door
+                        controller, I look at it and ask how someone would get in, and then how to
+                        stop them.
                     </p>
-                    <div class="about-highlights">
-                        <div class="highlight-item">
-                            <div class="highlight-icon">🛡️</div>
-                            <div>
-                                <h4>IT Technician and Hardware Repair</h4>
-                                <p>Hands-on troubleshooting, part replacement, system upgrades, and device recovery to reduce downtime</p>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <div class="highlight-icon">🤖</div>
-                            <div>
-                                <h4>Networking and Infrastructure</h4>
-                                <p>TCP/IP troubleshooting, wireless connectivity support, Active Directory operations, and network security practices</p>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <div class="highlight-icon">⚡</div>
-                            <div>
-                                <h4>Secure Systems Administration</h4>
-                                <p>Endpoint hardening, patch workflows, Microsoft 365 administration, and practical service documentation</p>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <div class="highlight-icon">🎯</div>
-                            <div>
-                                <h4>Red Team and IT Security Mindset</h4>
-                                <p>Threat-aware support, vulnerability-oriented checks, and practical security controls to improve resilience</p>
-                            </div>
-                        </div>
+                    <p>
+                        My background is IT and security. At Cambrian College and Nickel City Surplus
+                        I handled Microsoft 365 and Active Directory accounts, patching, endpoint
+                        protection and the day-to-day support that keeps a place running. I have a
+                        BSc in Ethical Hacking and Cybersecurity, CompTIA Security+, and postgrad
+                        certificates in Cybersecurity and in AI and Machine Learning.
+                    </p>
+                    <p>
+                        Right now I work at AC Technical on access control, CCTV and alarms. That's
+                        security too, just with screws. Every one of those devices sits on a network,
+                        and a lot of them are easier to get into than people think.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ S-101 SECURITY ============ -->
+        <section class="sheet" id="security" data-sheet="S-101 Security">
+            <header class="sheet-head"><span class="sheet-tag">S-101</span><h2>How I approach security</h2></header>
+            <ol class="method">
+                <li>
+                    <h3>Look around</h3>
+                    <p>Find out what's actually there: hosts, open ports, services, accounts, and the devices nobody listed.</p>
+                    <p class="tools">Nmap, Wireshark, asset discovery</p>
+                </li>
+                <li>
+                    <h3>Find the weak spots</h3>
+                    <p>Check for missing patches, default passwords, exposed admin pages and accounts with more access than they need.</p>
+                    <p class="tools">Vulnerability assessment, Burp Suite, Kali Linux</p>
+                </li>
+                <li>
+                    <h3>Test the controls</h3>
+                    <p>Confirm that the firewall, endpoint protection and access rules do what they're supposed to do.</p>
+                    <p class="tools">Microsoft Defender, EDR, Active Directory, Microsoft 365</p>
+                </li>
+                <li>
+                    <h3>Fix it and write it down</h3>
+                    <p>Patch, harden, tighten permissions, and leave notes the next person can follow.</p>
+                    <p class="tools">Patch management, hardening, documentation</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ============ E-201 WORK ============ -->
+        <section class="sheet" id="work" data-sheet="E-201 Work">
+            <header class="sheet-head"><span class="sheet-tag">E-201</span><h2>Work history</h2></header>
+            <ol class="runs">
+                <li class="run-item current">
+                    <div class="run-when">
+                        <span class="cloud">Sep 2026 &ndash; now</span>
+                        <span class="hand note">new job!</span>
                     </div>
-                    <p class="about-closing">
-                        My approach combines hardware-first troubleshooting, network support, and
-                        accurate documentation to minimize downtime and keep environments reliable.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Proof Section -->
-    <section id="proof" class="section proof-section" aria-labelledby="proof-title">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Proof of Impact</span>
-                <h2 class="section-title" id="proof-title">Measured Outcomes and Focus Areas</h2>
-            </div>
-            <div class="proof-grid" id="proof-grid"></div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="section skills-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Core Competencies</span>
-                <h2 class="section-title">IT Technician, Hardware Repair, IT Security, and Networking Skill Set</h2>
-            </div>
-            <div class="skills-visual">
-                <div class="skills-image">
-                    <img src="images/optimized/skills-tech.jpg" alt="Networking, monitoring, and systems administration setup" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/skills-tech.jpg';">
-                </div>
-            </div>
-            <div class="skills-grid" id="skills-grid"></div>
-        </div>
-    </section>
-
-    <!-- Security Lab Section -->
-    <section id="security" class="section security-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Red Team and IT Security</span>
-                <h2 class="section-title">Security Operations Snapshot</h2>
-            </div>
-            <div class="security-status-strip" aria-label="Security status">
-                <div class="security-status-item">
-                    <span class="status-dot status-ok"></span>
-                    <span class="status-label">Patch Level</span>
-                    <span class="status-value" data-rotate="Current|Verified|Stable">Current</span>
-                </div>
-                <div class="security-status-item">
-                    <span class="status-dot status-ok"></span>
-                    <span class="status-label">Incident Readiness</span>
-                    <span class="status-value" data-rotate="Monitored|Ready|Tested">Monitored</span>
-                </div>
-                <div class="security-status-item">
-                    <span class="status-dot status-ok"></span>
-                    <span class="status-label">Audit Documentation</span>
-                    <span class="status-value" data-rotate="Maintained|Updated|Reviewed">Maintained</span>
-                </div>
-                <div class="security-status-item">
-                    <span class="status-dot status-info"></span>
-                    <span class="status-label">Security Validation</span>
-                    <span class="status-value" data-rotate="Scheduled|In Queue|Upcoming">Scheduled</span>
-                </div>
-            </div>
-            <div class="security-grid">
-                <article class="security-card">
-                    <h3 class="security-title">Tools and Platforms</h3>
-                    <p class="security-text">
-                        Familiar with practical security tooling and environments used in day-to-day
-                        IT security workflows and validation activities.
-                    </p>
-                    <div class="security-tags">
-                        <span class="security-tag">Nmap</span>
-                        <span class="security-tag">Wireshark</span>
-                        <span class="security-tag">Burp Suite</span>
-                        <span class="security-tag">Kali Linux</span>
-                        <span class="security-tag">Microsoft Defender</span>
+                    <div class="run-what">
+                        <h3>Installation and Service Technician</h3>
+                        <p class="org">AC Technical, Sudbury</p>
+                        <ul>
+                            <li>Install and service access control, CCTV and intrusion alarm systems for commercial clients.</li>
+                            <li>Work with Avigilon and Panasonic IP cameras and Kantech door access hardware.</li>
+                            <li>Bring cameras, controllers and recorders onto client networks, including PoE, IP addressing and web setup.</li>
+                            <li>Troubleshoot on service calls, from dead cameras to doors that won't release.</li>
+                        </ul>
                     </div>
-                </article>
-
-                <article class="security-card">
-                    <h3 class="security-title">Methodology and Process</h3>
-                    <p class="security-text">
-                        Use a structured approach from reconnaissance to validation and reporting to
-                        improve secure configuration and reduce operational risk.
-                    </p>
-                    <div class="security-steps">
-                        <span class="security-step">Reconnaissance</span>
-                        <span class="security-step">Vulnerability Check</span>
-                        <span class="security-step">Control Validation</span>
-                        <span class="security-step">Remediation Guidance</span>
+                </li>
+                <li class="run-item">
+                    <div class="run-when"><span>Sep 2024 &ndash; Sep 2026</span></div>
+                    <div class="run-what">
+                        <h3>IT Support &amp; Systems Associate</h3>
+                        <p class="org">Nickel City Surplus, Sudbury</p>
+                        <ul>
+                            <li>Set up, repaired and kept running the store's computers, devices and equipment.</li>
+                            <li>Looked after the POS and inventory software: updates, checks and configuration changes.</li>
+                            <li>Built the spreadsheets and trackers used for inventory and reporting.</li>
+                            <li>Inspected incoming equipment, matched it against records and chased down discrepancies.</li>
+                        </ul>
                     </div>
-                </article>
+                </li>
+                <li class="run-item">
+                    <div class="run-when"><span>Jan 2025 &ndash; Dec 2025</span></div>
+                    <div class="run-what">
+                        <h3>Research Assistant, Web &amp; Technical Support</h3>
+                        <p class="org">Cambrian College, Sudbury</p>
+                        <ul>
+                            <li>Supported staff across several campus sites with hardware, software and connectivity problems.</li>
+                            <li>Managed Microsoft 365 and Active Directory accounts, permissions, onboarding and offboarding.</li>
+                            <li>Kept workstations patched and protected, and kept the change logs up to date.</li>
+                            <li>Wrote Python and PowerShell scripts to take repetitive admin and reporting jobs off our plate.</li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
+        </section>
 
-                <article class="security-card">
-                    <h3 class="security-title">Engagement Scope</h3>
-                    <p class="security-text">
-                        Focused on internal IT security support, endpoint hardening, account security,
-                        network-aware troubleshooting, and practical Red Team-informed checks.
+        <!-- ============ E-301 APPS ============ -->
+        <section class="sheet" id="apps" data-sheet="E-301 Apps">
+            <header class="sheet-head"><span class="sheet-tag">E-301</span><h2>Apps</h2></header>
+            <p class="sheet-intro">Tools I build for the work I do. Each one gets a port on the panel below, and the empty ports are for the next ones.</p>
+
+            <!-- Patch panel of apps. Filled from apps.js: add an app there and it shows up here. -->
+            <div class="panel" id="app-panel" aria-label="Apps"></div>
+
+            <div class="feature" id="camera-finder">
+                <div class="feature-copy">
+                    <h3>Camera Finder</h3>
+                    <p class="feature-sub" id="cf-sub">A Windows app for installers and service techs.</p>
+                    <p>
+                        When you plug into a camera network on site, you often don't know what
+                        subnet anything is on. Camera Finder fixes that. Plug in, press Scan, and it
+                        lists every IP device on the cable, of any brand: cameras, NVRs, door
+                        controllers, switches, PLCs. It tells you what each one probably is, and how
+                        sure it is, and opens its web page in a built-in browser.
                     </p>
-                    <ul class="security-list">
-                        <li>Endpoint and workstation security baselines</li>
-                        <li>Identity and access review in Microsoft 365 and AD</li>
-                        <li>Network issue investigation with security context</li>
-                        <li>Operations-ready security documentation</li>
+                    <p>
+                        It works at Layer 2. It listens to ARP and DHCP traffic to learn which ranges
+                        are on the wire, then probes with ONVIF, UPnP, mDNS and the makers' own finder
+                        protocols. If a device is in a range your laptop isn't, isolated mode gives the
+                        Ethernet port a temporary address in that range. Wi-Fi is never touched, and
+                        Restore network puts everything back the way it was.
+                    </p>
+                    <p>
+                        It's an asset discovery tool at heart. You can't secure a device you don't know
+                        is on the network, and on most sites there's at least one nobody wrote down.
+                    </p>
+                    <ul class="cf-points">
+                        <li>Finds devices of any brand, even on subnets you don't know</li>
+                        <li>Plays camera video when the page asks for an old plugin</li>
+                        <li>Saves devices with notes, and follows them by MAC when the IP changes</li>
+                        <li>Ping, path, ports, IP change, clock and restart in one place</li>
                     </ul>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="section experience-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Professional Experience</span>
-                <h2 class="section-title">Work History</h2>
-            </div>
-            <div class="experience-timeline">
-                <div class="experience-card">
-                    <div class="experience-image">
-                        <img src="images/optimized/experience.jpg" alt="IT support and secure systems operations in a business environment" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/experience.jpg';">
+                    <p class="stack">Built with C# and .NET 8, WinForms, WebView2, Npcap and SQLite.</p>
+                    <div class="actions">
+                        <a href="https://github.com/saw-bean/camera-finder/releases/latest/download/CameraFinder-Setup.exe" class="btn btn-ink" id="cf-download">Download for Windows</a>
+                        <a href="https://github.com/saw-bean/camera-finder" target="_blank" rel="noopener" class="btn btn-line">Source on GitHub</a>
+                        <a href="https://github.com/saw-bean/camera-finder/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener" class="btn btn-quiet">User guide</a>
                     </div>
-                    <div class="experience-content">
-                        <div class="experience-header">
-                            <div class="experience-badge">Current</div>
-                            <div class="experience-meta">
-                                <span class="experience-company">Nickel City Surplus</span>
-                                <span class="experience-date">Sep 2024 - Present</span>
+                    <p class="fineprint">Windows 10 or 11. The installer sets up everything it needs.</p>
+                </div>
+
+                <!-- ===== Simulator ===== -->
+                <div class="sim-wrap">
+                    <p class="sim-label hand">try it: this is a simulation with sample devices</p>
+                    <div class="sim" id="sim" aria-label="Camera Finder simulation">
+                        <div class="sim-title">
+                            <span class="sim-logo" aria-hidden="true"></span>
+                            <span>Camera Finder</span>
+                            <span class="sim-win" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="sim-body">
+                            <nav class="sim-nav" aria-label="Simulator pages">
+                                <button type="button" data-view="discovery" class="on">Discovery</button>
+                                <button type="button" data-view="browser">Browser</button>
+                                <button type="button" data-view="network">Network</button>
+                            </nav>
+
+                            <div class="sim-main">
+                                <!-- Discovery -->
+                                <div class="sim-view on" data-view="discovery">
+                                    <div class="sim-toolbar">
+                                        <span class="sim-adapter">Adapter: <b>Ethernet</b></span>
+                                        <button type="button" class="sim-scan" id="sim-scan">Scan</button>
+                                    </div>
+                                    <div class="sim-phase" id="sim-phase">Plug into the camera switch, then press Scan.</div>
+                                    <div class="sim-progress" aria-hidden="true"><i id="sim-bar"></i></div>
+                                    <div class="sim-table" role="table" aria-label="Devices found">
+                                        <div class="sim-row sim-head" role="row">
+                                            <span role="columnheader">IP address</span><span role="columnheader">Type</span><span role="columnheader">Maker</span>
+                                        </div>
+                                        <div id="sim-list" role="rowgroup"></div>
+                                    </div>
+                                    <div class="sim-panel" id="sim-panel" hidden>
+                                        <div class="sim-panel-head">
+                                            <span class="sim-dot" id="sp-dot"></span>
+                                            <div>
+                                                <strong id="sp-name"></strong>
+                                                <span id="sp-say"></span>
+                                            </div>
+                                        </div>
+                                        <p class="sim-todo" id="sp-todo"></p>
+                                        <div class="sim-panel-actions">
+                                            <button type="button" id="sp-open">Open web page</button>
+                                            <button type="button" id="sp-ping">Ping</button>
+                                        </div>
+                                        <p class="sim-ping" id="sp-ping-out" aria-live="polite"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Browser -->
+                                <div class="sim-view" data-view="browser">
+                                    <div class="sim-tabs" id="sim-tabs"><span class="sim-tab-empty">No device pages open yet. Pick a device and press Open web page.</span></div>
+                                    <div class="sim-url"><span>&larr;</span><span>&rarr;</span><span>&#8635;</span><code id="sim-url">about:blank</code></div>
+                                    <div class="sim-page" id="sim-page">
+                                        <div class="fake-login">
+                                            <div class="fake-cam" aria-hidden="true"></div>
+                                            <p class="fake-title" id="fake-title">Device web interface</p>
+                                            <label>User name<input type="text" value="admin" disabled></label>
+                                            <label>Password<input type="password" value="password" disabled></label>
+                                            <button type="button" id="fake-sign">Sign in</button>
+                                            <p class="fake-note" id="fake-note"></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Network -->
+                                <div class="sim-view" data-view="network">
+                                    <h4>Ethernet</h4>
+                                    <dl class="sim-net">
+                                        <div><dt>Link</dt><dd>Up, 1 Gbps</dd></div>
+                                        <div><dt>Original setting</dt><dd>DHCP (saved)</dd></div>
+                                        <div><dt>Isolated mode</dt><dd id="net-iso">Off</dd></div>
+                                        <div><dt>Wi-Fi</dt><dd>Not touched</dd></div>
+                                    </dl>
+                                    <h4>Temporary addresses</h4>
+                                    <ul class="sim-addrs" id="net-addrs"><li class="muted">None. Scan adds them when it hears other ranges.</li></ul>
+                                </div>
                             </div>
                         </div>
-                        <h3 class="experience-title">IT Technician and Systems Associate</h3>
-                        <p class="experience-role">Sudbury, ON</p>
-                        <p class="experience-description">
-                            Provide technician-level IT and systems support across business operations,
-                            including hardware diagnostics, repairs, reliable device performance,
-                            secure software administration, and accurate operational records.
-                        </p>
-                        <ul class="experience-achievements">
-                            <li>
-                                <span class="achievement-icon">✓</span>
-                                Diagnosed hardware faults, performed repairs and replacements, and restored devices to reduce downtime
-                            </li>
-                            <li>
-                                <span class="achievement-icon">✓</span>
-                                Administered POS and inventory systems with updates, checks, and secure configuration changes
-                            </li>
-                            <li>
-                                <span class="achievement-icon">✓</span>
-                                Built and maintained spreadsheets and tracking systems for inventory and operations reporting
-                            </li>
-                            <li>
-                                <span class="achievement-icon">✓</span>
-                                Verified incoming data and documentation, investigated discrepancies, and resolved issues
-                            </li>
-                            <li>
-                                <span class="achievement-icon">✓</span>
-                                Maintained complete documentation for assets, systems, configurations, and changes
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="experience-card">
-                    <div class="experience-image">
-                        <img src="images/optimized/about-work.jpg" alt="Technical support and web operations in an academic environment" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/about-work.jpg';">
-                    </div>
-                    <div class="experience-content">
-                        <div class="experience-header">
-                            <div class="experience-badge">2025</div>
-                            <div class="experience-meta">
-                                <span class="experience-company">Cambrian College</span>
-                                <span class="experience-date">Jan 2025 - Dec 2025</span>
-                            </div>
-                        </div>
-                        <h3 class="experience-title">Research Assistant | Web and Technical Support</h3>
-                        <p class="experience-role">Sudbury, ON</p>
-                        <p class="experience-description">
-                            Delivered web and technical support across a multi-site institutional
-                            environment with focus on account administration, endpoint compliance, and
-                            service quality.
-                        </p>
-                        <ul class="experience-achievements">
-                            <li>
-                                <span class="achievement-icon">✓</span>
-                                Resolved hardware, software, and connectivity incidents, with structured escalation for complex issues
-                            </li>
-                            <li>
-                                <span class="achievement-icon">✓</span>
-                                Administered Microsoft 365 and Active Directory for accounts, permissions, onboarding, and offboarding
-                            </li>
-                            <li>
-                                <span class="achievement-icon">✓</span>
-                                Maintained technical documentation, configuration records, and service logs for tracked changes
-                            </li>
-                            <li>
-                                <span class="achievement-icon">✓</span>
-                                Supported endpoint security through antivirus, patch management, and compliance monitoring
-                            </li>
-                            <li>
-                                <span class="achievement-icon">✓</span>
-                                Applied Python and PowerShell scripting to automate routine administrative and reporting tasks
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="section projects-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Technical Capabilities</span>
-                <h2 class="section-title">IT Technician, Hardware Repair, IT Security, and Networking Impact</h2>
-            </div>
-
-            <div class="project-category">
-                <div class="category-header">
-                    <h3 class="category-title">🛠️ IT Technician, Hardware Support, and IT Security Operations</h3>
-                    <p class="category-subtitle">Practical support with strong hardware troubleshooting and security awareness</p>
-                </div>
-                <div class="project-featured">
-                    <div class="project-image-large">
-                        <img src="images/optimized/skills-tech.jpg" alt="Security-focused networking and systems administration workstation" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/skills-tech.jpg';">
-                        <div class="project-overlay">
-                            <span class="project-tag">Hardware Repair</span>
-                            <span class="project-tag">IT Security</span>
-                        </div>
-                    </div>
-                    <div class="project-content-large">
-                        <h4 class="project-name">Reliable Operations Through Hardware Repair, Network Support, and IT Security</h4>
-                        <p class="project-description">
-                            Hands-on technician support across business and institutional environments
-                            with focus on hardware diagnostics and repair, secure network operations,
-                            resilient endpoint management, Red Team-oriented risk awareness, and
-                            reliable service documentation.
-                        </p>
-                        <div class="project-features">
-                            <span class="feature">Network Troubleshooting</span>
-                            <span class="feature">Hardware Diagnostics</span>
-                            <span class="feature">Access Control</span>
-                            <span class="feature">Red Team Mindset</span>
-                            <span class="feature">Security Documentation</span>
+                        <div class="sim-status">
+                            <span id="sim-status">Ethernet: DHCP, no devices yet</span>
+                            <button type="button" id="sim-restore" disabled>Restore network</button>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <div class="project-category">
-                <div class="category-header">
-                    <h3 class="category-title">🔐 Core IT Technician, Hardware, Red Team, and IT Security Areas</h3>
-                    <p class="category-subtitle">Hardware reliability, network support, Red Team awareness, and secure operations</p>
-                </div>
-                <div class="projects-grid" id="impact-grid"></div>
+        <!-- ============ E-302 OTHER WORK ============ -->
+        <section class="sheet" id="projects" data-sheet="E-302 Projects">
+            <header class="sheet-head"><span class="sheet-tag">E-302</span><h2>Other projects</h2></header>
+            <div class="schedule-wrap">
+                <table class="schedule">
+                    <thead>
+                        <tr><th>Tag</th><th>Project</th><th>What it does</th><th>Built with</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="tag-cell">P-02</td>
+                            <td class="name">RAG document assistant</td>
+                            <td>Answers questions by pulling the relevant passages from a document set and grounding the model's answer in them.</td>
+                            <td>Python, embeddings, LLMs</td>
+                            <td>Coursework</td>
+                        </tr>
+                        <tr>
+                            <td class="tag-cell">P-03</td>
+                            <td class="name">Fraud detection</td>
+                            <td>Flags suspicious transactions. The interesting part was how rare fraud is compared with normal activity.</td>
+                            <td>Python, scikit-learn</td>
+                            <td>Coursework</td>
+                        </tr>
+                        <tr>
+                            <td class="tag-cell">P-04</td>
+                            <td class="name">Predictive maintenance</td>
+                            <td>Uses equipment sensor data to estimate when a machine is likely to fail, so it can be serviced first.</td>
+                            <td>Python, pandas</td>
+                            <td>Coursework</td>
+                        </tr>
+                        <tr class="pending">
+                            <td class="tag-cell">P-05</td>
+                            <td class="name">Inline PoE camera monitor</td>
+                            <td>A small box between the switch and a camera. Passes PoE through, can cut power to reboot a stuck camera, and logs its traffic.</td>
+                            <td>PoE, embedded</td>
+                            <td><span class="hand">on the bench</span></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Education Section -->
-    <section id="education" class="section education-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Education</span>
-                <h2 class="section-title">Academic Background</h2>
+        <!-- ============ L-001 LEGEND (skills) ============ -->
+        <section class="sheet" id="skills" data-sheet="L-001 Legend">
+            <header class="sheet-head"><span class="sheet-tag">L-001</span><h2>Legend</h2></header>
+            <p class="sheet-intro">What I work with, grouped the way a plan's symbol legend is.</p>
+            <dl class="legend">
+                <div>
+                    <dt><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L34 10 V20 C34 28 28 34 20 37 C12 34 6 28 6 20 V10 Z"/></svg>Security</dt>
+                    <dd>CompTIA Security+, reconnaissance, vulnerability assessment, security control validation, endpoint protection and EDR, patch management, Nmap, Burp Suite, Kali Linux, Microsoft Defender</dd>
+                </div>
+                <div>
+                    <dt><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="14" width="32" height="12"/><path d="M10 18 v4 M16 18 v4 M22 18 v4 M28 18 v4"/></svg>Networking</dt>
+                    <dd>TCP/IP, subnetting, DHCP, ARP, wireless, Wireshark, Nmap</dd>
+                </div>
+                <div>
+                    <dt><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="28" height="18"/><path d="M14 32 H26 M20 26 V32"/></svg>Identity and IT admin</dt>
+                    <dd>Active Directory, Microsoft 365 accounts and permissions, Windows and Windows Server, hardware repair, documentation</dd>
+                </div>
+                <div>
+                    <dt><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="13" width="20" height="14" rx="2"/><rect x="26" y="16" width="6" height="8"/><path d="M32 20 L40 12 M32 20 L40 28" /></svg>Physical security</dt>
+                    <dd>Access control (Kantech), CCTV and IP video (Avigilon, Panasonic), intrusion alarms, PoE, ONVIF, device commissioning</dd>
+                </div>
+                <div>
+                    <dt><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 12 L6 20 L14 28 M26 12 L34 20 L26 28 M23 8 L17 32"/></svg>Code and data</dt>
+                    <dd>C# and .NET, Python, PowerShell, SQL and SQLite, pandas, scikit-learn, Git</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- ============ R-001 REVISIONS (education) ============ -->
+        <section class="sheet" id="education" data-sheet="R-001 Revisions">
+            <header class="sheet-head"><span class="sheet-tag">R-001</span><h2>Revision history</h2></header>
+            <p class="sheet-intro">Education and certifications, logged the way drawing revisions are.</p>
+            <div class="schedule-wrap">
+                <table class="revs">
+                    <thead><tr><th>Rev</th><th>Year</th><th>Description</th><th>Where</th></tr></thead>
+                    <tbody>
+                        <tr><td>D</td><td>2025</td><td>Postgraduate Certificate, Artificial Intelligence and Machine Learning</td><td>Cambrian College, Sudbury</td></tr>
+                        <tr><td>C</td><td>2024</td><td>Postgraduate Certificate, Cybersecurity</td><td>Cambrian College, Sudbury</td></tr>
+                        <tr><td>B</td><td>2023</td><td>BSc (Hons) Ethical Hacking and Cybersecurity</td><td>Coventry University, UK</td></tr>
+                        <tr><td>A</td><td>&mdash;</td><td>CompTIA Security+ certification</td><td>CompTIA</td></tr>
+                    </tbody>
+                </table>
             </div>
-            <div class="education-grid">
-                <div class="education-card">
-                    <div class="education-icon">🎓</div>
-                    <div class="education-content">
-                        <h3 class="education-degree">Postgraduate Certificate</h3>
-                        <p class="education-field">Artificial Intelligence and Machine Learning</p>
-                        <p class="education-school">Cambrian College, Sudbury ON</p>
-                        <p class="education-date">2025</p>
-                    </div>
+        </section>
+
+        <!-- ============ T-001 CONTACT as a title block ============ -->
+        <section class="sheet contact" id="contact" data-sheet="T-001 Contact">
+            <h2 class="contact-title">Have a role, a project or a security question? Email is the best way to reach me.</h2>
+            <div class="title-block">
+                <div class="tb-cell tb-name">
+                    <span class="tb-label">Project</span>
+                    <strong>Sabin Khatri</strong>
+                    <span>Cybersecurity and security systems</span>
                 </div>
-                <div class="education-card">
-                    <div class="education-icon">🔐</div>
-                    <div class="education-content">
-                        <h3 class="education-degree">Postgraduate Certificate</h3>
-                        <p class="education-field">Cybersecurity</p>
-                        <p class="education-school">Cambrian College, Sudbury ON</p>
-                        <p class="education-date">2024</p>
-                    </div>
-                </div>
-                <div class="education-card">
-                    <div class="education-icon">🛡️</div>
-                    <div class="education-content">
-                        <h3 class="education-degree">BSc (Hons)</h3>
-                        <p class="education-field">Ethical Hacking & Cybersecurity</p>
-                        <p class="education-school">Coventry University, United Kingdom</p>
-                        <p class="education-date">2023</p>
-                    </div>
-                </div>
+                <a class="tb-cell" href="mailto:khatrisa9@gmail.com"><span class="tb-label">Email</span>khatrisa9@gmail.com</a>
+                <a class="tb-cell" href="tel:+14372990519"><span class="tb-label">Phone</span>+1 437 299 0519</a>
+                <a class="tb-cell" href="https://github.com/saw-bean" target="_blank" rel="noopener"><span class="tb-label">GitHub</span>github.com/saw-bean</a>
+                <!-- LinkedIn: add your profile URL and uncomment
+                <a class="tb-cell" href="https://www.linkedin.com/in/YOUR-HANDLE/" target="_blank" rel="noopener"><span class="tb-label">LinkedIn</span>linkedin.com/in/YOUR-HANDLE</a>
+                -->
+                <a class="tb-cell" href="resume/Sabin_Khatri_Resume.pdf" download><span class="tb-label">Resume</span>Download PDF</a>
+                <div class="tb-cell"><span class="tb-label">Location</span>Sudbury, Ontario</div>
+                <div class="tb-cell"><span class="tb-label">Drawn by</span>S. Khatri</div>
+                <div class="tb-cell"><span class="tb-label">Sheet</span>T-001, last of 8</div>
+                <div class="tb-cell tb-stamp"><span class="stamp">Field<br>verified</span></div>
             </div>
-        </div>
-    </section>
+        </section>
     </main>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section contact-section">
-        <div class="container">
-            <div class="contact-content">
-                <div class="contact-text">
-                    <span class="section-label">Let's Connect</span>
-                    <h2 class="section-title">Let us connect</h2>
-                    <p class="contact-description">
-                        I am available for IT Technician, hardware repair, networking,
-                        Red Team-oriented, and IT security-focused opportunities in Sudbury and surrounding areas.
-                    </p>
-                    <div class="contact-methods">
-                        <a href="mailto:khatrisa9@gmail.com" class="contact-method">
-                            <span class="method-icon">✉️</span>
-                            <div>
-                                <span class="method-label">Email</span>
-                                <span class="method-value">khatrisa9@gmail.com</span>
-                            </div>
-                        </a>
-                        <a href="tel:+14372990519" class="contact-method">
-                            <span class="method-icon">📞</span>
-                            <div>
-                                <span class="method-label">Phone</span>
-                                <span class="method-value">+1 437 299 0519</span>
-                            </div>
-                        </a>
-                        <div class="contact-method">
-                            <span class="method-icon">📍</span>
-                            <div>
-                                <span class="method-label">Location</span>
-                                <span class="method-value">Sudbury, Ontario</span>
-                            </div>
-                        </div>
-                        <div class="contact-method">
-                            <span class="method-icon">🛡️</span>
-                            <div>
-                                <span class="method-label">Certification</span>
-                                <span class="method-value">CompTia Security+</span>
-                            </div>
-                        </div>
-                        <a href="resume/Sabin_Khatri_Resume.pdf" download="Sabin_Khatri_Resume.pdf" class="contact-method resume-download">
-                            <span class="method-icon">📄</span>
-                            <div>
-                                <span class="method-label">Resume</span>
-                                <span class="method-value">Download PDF</span>
-                            </div>
-                            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" class="download-icon">
-                                <path d="M17.5 12.5V15.8333C17.5 16.2754 17.3244 16.6993 17.0118 17.0118C16.6993 17.3244 16.2754 17.5 15.8333 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V12.5M13.3333 8.33333L10 11.6667M10 11.6667L6.66667 8.33333M10 11.6667V2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-                <div class="reference-card">
-                    <div class="reference-header">
-                        <span class="reference-label">Professional Profile</span>
-                        <h3 class="reference-title">IT Technician, Hardware Repair, Red Team, Networking, and IT Security Focus</h3>
-                    </div>
-                    <div class="reference-content">
-                        <p class="reference-text">
-                            CompTia Security+ certified IT professional with hands-on experience in
-                            hardware diagnostics and repair, networking, endpoint security,
-                            Red Team-oriented practices,
-                            Active Directory, and operations-focused documentation.
-                        </p>
-                        <a href="mailto:khatrisa9@gmail.com" class="reference-cta">
-                            Get In Touch
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <path d="M5 10H15M15 10L11 6M15 10L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <span class="logo-text">SK</span>
-                    <span class="logo-dot"></span>
-                </div>
-                <p class="footer-text">&copy; 2026 Sabin Khatri. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#projects">Capabilities</a>
-                    <a href="#contact">Contact</a>
-                </div>
-            </div>
-        </div>
+        <span>&copy; <span id="year">2026</span> Sabin Khatri</span>
+        <span class="footer-hint">Press <kbd>/</kbd> to jump to a sheet</span>
     </footer>
 
-    <script src="script.js?v=20260405a"></script>
+    <!-- Current sheet indicator -->
+    <div class="sheet-indicator" id="sheet-indicator" aria-hidden="true">N-101 Overview</div>
+
+    <div id="palette" class="palette" aria-hidden="true">
+        <div class="palette-box" role="dialog" aria-modal="true" aria-label="Jump to a sheet">
+            <label class="palette-input">
+                <span>Go to sheet</span>
+                <input id="palette-input" type="text" autocomplete="off" spellcheck="false" placeholder="work, projects, E-301...">
+            </label>
+            <ul class="palette-list" id="palette-list"></ul>
+        </div>
+    </div>
+
+    <script src="apps.js?v=20261207c"></script>
+    <script src="script.js?v=20261207c"></script>
 </body>
 </html>
